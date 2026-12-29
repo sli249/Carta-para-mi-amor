@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un lugar llamado nosotros ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root {
+  --pink: #f9dce7;
+  --pink-light: #fff1f5;
+  --pink-dark: #bd8298;
+  --ink: #624653;
+  --paper: #fff9fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--pink);
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+button, input, textarea { font: inherit; }
+
+.screen {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  padding: 55px 20px 85px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg,#ffeaf1,#f8d6e3);
+}
+
+.screen.active {
+  display: flex;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  width: min(650px, 100%);
+  position: relative;
+  z-index: 3;
+  margin: auto;
+}
+
+h1, h2 {
+  font-weight: 400;
+  font-style: italic;
+  color: #96647a;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 62px);
+  line-height: 1.25;
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: clamp(29px, 6vw, 43px);
+  margin: 10px 0 20px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.eyebrow {
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #a8788c;
+}
+
+.ornament {
+  color: #b98298;
+  letter-spacing: 7px;
+  margin: 22px 0;
+}
+
+.btn {
+  border: 1px solid #c58da1;
+  border-radius: 30px;
+  background: #fff6f9;
+  color: #87586b;
+  padding: 13px 24px;
+  margin: 12px 5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: #eec6d5;
+  transform: translateY(-2px);
+}
+
+.navigation {
+  position: fixed;
+  z-index: 20;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  display: none;
+  justify-content: center;
+  gap: 10px;
+}
+
+.navigation.show { display: flex; }
+
+.navigation .btn {
+  padding: 10px 18px;
+  margin: 0;
+  box-shadow: 0 3px 15px #8d647322;
+}
+
+/* Rama decorativa de Sakura */
+.sakura {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  width: min(500px, 100vw);
+  height: auto;
+  opacity: .36;
+}
+
+.sakura.top {
+  top: -35px;
+  left: -65px;
+}
+
+.sakura.bottom {
+  bottom: -70px;
+  right: -95px;
+  transform: rotate(180deg);
+  opacity: .25;
+}
+
+/* Pétalos individuales */
+#petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 19px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg,#fffafa,#f4b9cc 75%);
+  box-shadow: 0 1px 5px #9d647733;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% { transform: translate(0,-30px) rotate(0deg); opacity: 0; }
+  10% { opacity: .9; }
+  50% { transform: translate(45px,50vh) rotate(190deg); }
+  100% { transform: translate(-35px,110vh) rotate(390deg); opacity: 0; }
+}
+
+/* Pantalla de contraseña */
+#password-screen {
+  padding: 0;
+  background:
+    linear-gradient(#251d2477,#251d2455),
+    url("wall-e-eva.jpg") center center / cover no-repeat;
+  color: white;
+}
+
+#password-screen h1,
+#password-screen p { color: white; }
+
+.password-box {
+  max-width: 390px;
+  padding: 30px 24px;
+  background: #fff1f2d9;
+  border: 1px solid #ffffffaa;
+  border-radius: 22px;
+  color: #704b59;
+  backdrop-filter: blur(8px);
+}
+
+.password-box h2 { color: #87586b; }
+
+.password-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9aabc;
+  border-radius: 20px;
+  background: #fffafa;
+  text-align: center;
+  outline: none;
+  color: #704b59;
+}
+
+#error {
+  color: #9d425e;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+/* Portada Wall-E y Eva */
+.wallpaper {
+  background:
+    linear-gradient(#2c1d2655,#2c1d2655),
+    url("wall-e-eva.jpg") center center / cover no-repeat;
+  color: white;
+}
+
+.wallpaper h1,
+.wallpaper p,
+.wallpaper .eyebrow { color: white; }
+
+/* Cartas */
+.letter {
+  text-align: left;
+  background: #fff9fbeb;
+  border: 1px solid #eacbd6;
+  border-radius: 8px;
+  padding: clamp(22px,5vw,45px);
+  box-shadow: 0 12px 35px #8b5c7020;
+}
+
+.letter p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.letter h2 { text-align: center; }
+
+/* Música */
+.song {
+  background: #fff8fae8;
+  border: 1px solid #edced9;
+  border-radius: 15px;
+  padding: 17px;
+  margin: 14px auto;
+  text-align: left;
+}
+
+.song h3 {
+  font-weight: 400;
+  font-style: italic;
+  color: #96647a;
+  margin-top: 0;
+}
+
+.song iframe {
+  width: 100%;
+  height: 170px;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* Fotos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 5px solid #fff8fa;
+  box-shadow: 0 4px 12px #9c708022;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #d9aabc;
+  background: #fffafb;
+  color: #704b59;
+  resize: vertical;
+  outline: none;
+}
+
+@media (max-width: 480px) {
+  .screen { padding: 45px 16px 85px; }
+  p { font-size: 15px; }
+  .photo-grid { gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Rama de Sakura en blanco y negro -->
+<svg class="sakura top" viewBox="0 0 500 340" aria-hidden="true">
+  <g fill="none" stroke="#242024" stroke-linecap="round">
+    <path stroke-width="6" d="M-20 190 Q80 130 155 180 T310 145 Q395 115 520 30"/>
+    <path stroke-width="3" d="M100 160 Q110 85 175 40 M200 170 Q235 95 285 75 M310 145 Q320 75 390 45 M55 165 Q35 95 10 65"/>
+    <path stroke-width="2" d="M175 40 Q205 20 225 0 M285 75 Q330 50 355 10 M390 45 Q430 55 455 85"/>
+  </g>
+  <g fill="#fff" stroke="#242024" stroke-width="1.5">
+    <g transform="translate(175 40)">
+      <ellipse cy="-12" rx="7" ry="13"/><ellipse cx="12" cy="-3" rx="7" ry="13" transform="rotate(65 12 -3)"/><ellipse cx="7" cy="11" rx="7" ry="13" transform="rotate(135 7 11)"/><ellipse cx="-9" cy="10" rx="7" ry="13" transform="rotate(205 -9 10)"/><ellipse cx="-13" cy="-4" rx="7" ry="13" transform="rotate(280 -13 -4)"/><circle r="3" fill="#242024"/>
+    </g>
+    <g transform="translate(285 75) scale(.8)">
+      <ellipse cy="-12" rx="7" ry="13"/><ellipse cx="12" cy="-3" rx="7" ry="13" transform="rotate(65 12 -3)"/><ellipse cx="7" cy="11" rx="7" ry="13" transform="rotate(135 7 11)"/><ellipse cx="-9" cy="10" rx="7" ry="13" transform="rotate(205 -9 10)"/><ellipse cx="-13" cy="-4" rx="7" ry="13" transform="rotate(280 -13 -4)"/><circle r="3" fill="#242024"/>
+    </g>
+    <g transform="translate(390 45) scale(.7)">
+      <ellipse cy="-12" rx="7" ry="13"/><ellipse cx="12" cy="-3" rx="7" ry="13" transform="rotate(65 12 -3)"/><ellipse cx="7" cy="11" rx="7" ry="13" transform="rotate(135 7 11)"/><ellipse cx="-9" cy="10" rx="7" ry="13" transform="rotate(205 -9 10)"/><ellipse cx="-13" cy="-4" rx="7" ry="13" transform="rotate(280 -13 -4)"/><circle r="3" fill="#242024"/>
+    </g>
+    <g transform="translate(10 65) scale(.7)">
+      <ellipse cy="-12" rx="7" ry="13"/><ellipse cx="12" cy="-3" rx="7" ry="13" transform="rotate(65 12 -3)"/><ellipse cx="7" cy="11" rx="7" ry="13" transform="rotate(135 7 11)"/><ellipse cx="-9" cy="10" rx="7" ry="13" transform="rotate(205 -9 10)"/><ellipse cx="-13" cy="-4" rx="7" ry="13" transform="rotate(280 -13 -4)"/><circle r="3" fill="#242024"/>
+    </g>
+  </g>
+</svg>
+
+<svg class="sakura bottom" viewBox="0 0 500 340" aria-hidden="true">
+  <g fill="none" stroke="#242024" stroke-linecap="round">
+    <path stroke-width="6" d="M-20 190 Q80 130 155 180 T310 145 Q395 115 520 30"/>
+    <path stroke-width="3" d="M100 160 Q110 85 175 40 M200 170 Q235 95 285 75 M310 145 Q320 75 390 45"/>
+  </g>
+  <g fill="#fff" stroke="#242024" stroke-width="1.5">
+    <circle cx="175" cy="40" r="13"/><circle cx="285" cy="75" r="13"/><circle cx="390" cy="45" r="13"/>
+  </g>
+</svg>
+
+<div id="petals"></div>
+
+<!-- 0. CONTRASEÑA -->
+<section class="screen active" id="password-screen">
+  <div class="password-box">
+    <div class="eyebrow">un pequeño regalo para ti</div>
+    <h2>Antes de entrar... ♡</h2>
+    <p>Hay un mundo pequeñito que preparé especialmente para ti.</p>
+    <input id="password-input" type="password" placeholder="Escribe la contraseña">
+    <div id="error"></div>
+    <button class="btn" onclick="checkPassword()">Abrir nuestro mundo ♡</button>
+  </div>
+</section>
+
+<!-- 1. AÑO NUEVO -->
+<section class="screen" id="new-year">
+  <div class="content">
+    <div class="eyebrow">un nuevo comienzo · 2027</div>
+    <h1>Mi primer deseo del año ♡</h1>
+    <div class="ornament">୨୧ · ♡ · ୨୧</div>
+    <p id="new-year-text"></p>
+    <button class="btn" onclick="goTo(2)">Ahora sí, entra a nuestro pequeño mundo ♡</button>
+  </div>
+</section>
+
+<!-- 2. INTRODUCCIÓN -->
+<section class="screen wallpaper" id="intro">
+  <div class="content">
+    <div class="eyebrow">para mi persona favorita</div>
+    <h1>Un lugar llamado nosotros ♡</h1>
+    <p id="intro-text"></p>
+    <div class="ornament">୨୧ · ♡ · ୨୧</div>
+    <button class="btn" onclick="goTo(3)">Continuar ♡</button>
+  </div>
+</section>
+
+<!-- 3. MÚSICA -->
+<section class="screen" id="music">
+  <div class="content">
+    <div class="eyebrow">canciones que me recuerdan a ti</div>
+    <h2>Nuestra pequeña banda sonora ♡</h2>
+    <p>Quiero que escuches estas canciones mientras recorres nuestro pequeño mundo.</p>
+    <div id="songs"></div>
+  </div>
+</section>
+
+<!-- 4. CARTA UNO -->
+<section class="screen" id="letter-one">
+  <div class="content letter">
+    <div class="eyebrow" style="text-align:center">una cartita para ti</div>
+    <h2>Mi amor, mi bello Jonas</h2>
+    <p id="letter-one-text"></p>
+  </div>
+</section>
+
+<!-- 5. FOTOGRAFÍAS -->
+<section class="screen" id="memories">
+  <div class="content">
+    <div class="eyebrow">pequeños recuerdos</div>
+    <h2>Pedacitos de nosotros ♡</h2>
+    <p>Porque hasta los detalles más pequeñitos merecen un lugar especial.</p>
+    <div class="photo-grid" id="photo-grid"></div>
+  </div>
+</section>
+
+<!-- 6. CARTA DOS -->
+<section class="screen" id="letter-two">
+  <div class="content letter">
+    <div class="eyebrow" style="text-align:center">un poquito más de mi corazón</div>
+    <h2>Todo lo que siento por ti</h2>
+    <p id="letter-two-text"></p>
+  </div>
+</section>
+
+<!-- 7. CARTA TRES -->
+<section class="screen" id="letter-three">
+  <div class="content letter">
+    <div class="eyebrow" style="text-align:center">para todos nuestros sueños</div>
+    <h2>Hasta que podamos compartir todo lo que hoy soñamos</h2>
+    <p id="letter-three-text"></p>
+  </div>
+</section>
+
+<!-- 8. CIERRE -->
+<section class="screen" id="closing">
+  <div class="content letter">
+    <div class="eyebrow" style="text-align:center">antes de despedirnos...</div>
+    <h2>Un último pedacito de mí</h2>
+    <p id="closing-text"></p>
+  </div>
+</section>
+
+<!-- 9. ESPACIO PARA JONAS -->
+<section class="screen" id="reply">
+  <div class="content">
+    <div class="eyebrow">ahora te toca a ti</div>
+    <h2>Un espacio para ti ♡</h2>
+    <p>Después de todas mis palabritas, quiero darte un espacio para que tú también me escribas algo. No tienes que responder ninguna pregunta ni seguir un orden. Puedes contarme qué sentiste al leer esto, qué fue lo que más te gustó, dejarme una cartita o simplemente escribir cualquier cosita que quieras decirme. Quiero leerte, mi precioso Jonas.</p>
+    <textarea id="reply-text" placeholder="Aquí puedes dejarme tus palabritas... ♡"></textarea>
+    <button class="btn" onclick="sendReply()">Enviar mi cartita ♡</button>
+    <p id="reply-message"></p>
+  </div>
+</section>
+
+<div class="navigation" id="navigation">
+  <button class="btn" onclick="previous()">← Regresar</button>
+  <button class="btn" onclick="next()">Continuar →</button>
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN: EDITA AQUÍ TUS TEXTOS, FOTOS Y CANCIONES
+   ===================================================== */
+
+const CONFIG = {
+
+  // Cambia esta contraseña por la que quieras.
+  password: "jonas141126",
+
+  // Nombres de las imágenes que subirás a GitHub.
+  // Puedes cambiar estos nombres cuando tengas tus fotos.
+  coverImage: "wall-e-eva.jpg",
+
+  photos: [
+    "recuerdo1.jpg",
+    "recuerdo2.jpg",
+    "recuerdo3.jpg",
+    "recuerdo4.jpg",
+    "recuerdo5.jpg",
+    "recuerdo6.jpg"
+  ],
+
+  // Cambia los enlaces por los videos de YouTube que quieras.
+  // Copia el ID de la canción: lo que aparece después de v=
+  songs: [
+    { title: "Nuestra primera canción ♡", id: "" },
+    { title: "Una canción para ti", id: "" },
+    { title: "Otra que me recuerda a nosotros", id: "" }
+  ],
+
+  newYear: `Mi amor, ¡feliz año nuevo! ♡
+
+No quería dejar pasar este día sin dedicarte unas palabras. Comienza un nuevo año y, entre todos los deseos que podría pedir, hay uno que ocupa un lugar muy especial en mi corazón: seguir teniéndote en mi vida.
+
+Qué bonito es poder comenzar otro año sabiendo que existes, que puedo quererte y que tengo la oportunidad de seguir conociendo cada parte de ti. No sé qué cosas nos esperan durante estos próximos meses, pero hay algo que tengo muy claro: me hace muchísima ilusión vivir nuevas experiencias contigo.
+
+Deseo de todo corazón que este año esté lleno de cosas bonitas para ti. Que cumplas tus metas, que descubras nuevas razones para sentirte orgulloso de ti mismo, que nunca pierdas esa pasión por las cosas que amas y que tengas muchísimos momentos de felicidad. Quiero verte crecer, alcanzar tus sueños y convertirte en todo aquello que deseas ser.
+
+También deseo que este año sea bonito para nosotros. Que sigamos aprendiendo el uno del otro, que nuestra confianza crezca, que nunca nos falten motivos para demostrarnos cariño y que podamos superar juntos cada dificultad que se presente.
+
+Y ojalá este nuevo año nos regale la oportunidad de acercarnos un poquito más. Me emociona imaginar todas las cosas que algún día podremos compartir, esos abrazos que tanto esperamos y los recuerdos que todavía nos faltan por crear.
+
+Gracias por haber llegado a mi vida, Jonas. No sabes cuánto valoro tenerte y lo feliz que me hace poder comenzar este año contigo. Espero que nunca olvides lo especial que eres para mí.
+
+Si pudiera pedir algo para nosotros, pediría que este sea otro año de mucho amor, comprensión, paciencia y momentos que podamos guardar para siempre en nuestros corazones.
+
+Mi primer deseo de este año es que seas feliz, mi amor. Y mi segundo deseo es que podamos seguir compartiendo muchos comienzos juntos.
+
+Te amo muchísimo, mi precioso Jonas. Que este año nos traiga muchas cosas bonitas. ♡`,
+
+  intro: `Bienvenido a este pequeño mundo que preparé para ti.
+
+Cada detalle que vas a encontrar aquí tiene un poquito de nosotros. Hay canciones, recuerdos y palabras que a veces no sé cómo decirte en voz alta, pero que quería dejar guardadas en algún lugar.
+
+Así que ponte cómodo, escucha las canciones y lee cada cosita con calma. Todo esto es para ti, mi bello Jonas. ♡`,
+
+  letterOne: `Mi amor, mi bello Jonas:
+
+Quiero comenzar diciéndote lo feliz que me hace tenerte en mi vida. A veces pienso en lo curioso que es coincidir con alguien entre tantas personas y tantos caminos posibles. De todas las casualidades que pudieron pasar, me alegra muchísimo que la vida nos haya permitido encontrarnos.
+
+Desde que llegaste, has ido ocupando un lugar muy especial en mis pensamientos. Me gusta saber de ti, escucharte contar tus cosas, conocer tus gustos y descubrir poquito a poquito cada parte de tu mundo. Incluso las conversaciones más sencillas pueden convertirse en algo bonito cuando son contigo.
+
+Quiero que sepas que valoro mucho quién eres. No solamente las cosas lindas que haces por mí, sino también tu manera de ser, tus ocurrencias, tus sueños y esas pequeñas cosas que te hacen ser tú. Me encanta poder conocerte de una forma tan especial.
+
+No espero que todos los días sean perfectos. Sé que habrá momentos complicados, días cansados y ocasiones en las que quizá no sepamos exactamente qué decir. Pero quiero que siempre podamos tratarnos con cariño, escucharnos y recordar que estamos aprendiendo juntos.
+
+Gracias por cada momento, por cada palabra bonita y por todas esas veces en las que consigues hacerme sonreír sin siquiera intentarlo. Tal vez no siempre encuentre la forma más bonita de explicarte lo que siento, pero nunca quiero que dudes de cuánto significas para mí.
+
+Si hay algo que deseo es que sigamos construyendo algo bonito, sin prisas, con paciencia y con muchísimas ganas de cuidarnos.
+
+Me alegra que seas tú, Jonas. Y entre tantas personas, qué bonito que mi historia tenga un capítulo contigo.
+
+Te amo muchísimo. ♡`,
+
+  letterTwo: `Mi precioso Jonas:
+
+Hay tantas cositas que quisiera decirte que a veces siento que una sola carta no me alcanza. Quisiera poder explicarte lo bonito que es tener a alguien con quien compartir mis días, mis pensamientos, mis alegrías y hasta esas pequeñas tonterías que parecen no tener importancia.
+
+Me gusta que seas parte de mi rutina. Me gusta encontrar un mensajito tuyo, saber cómo te fue, preguntarte qué estás haciendo y contarte cualquier cosa que me haya pasado. Son detalles sencillos, pero para mí tienen un valor enorme porque vienen de ti.
+
+También quiero que sepas que no tienes que ser perfecto conmigo. Puedes tener días buenos y días difíciles, puedes equivocarte, cansarte o necesitar tu espacio. Quiero que podamos hablar con sinceridad y sentir que no tenemos que fingir ser alguien distinto para merecer cariño.
+
+Me emociona pensar en todo lo que todavía nos falta conocer. Las conversaciones que aún no hemos tenido, las risas que todavía no compartimos y todos esos recuerdos que algún día podremos mirar y decir: qué bonito fue vivir esto juntos.
+
+A veces quisiera guardar ciertos momentos en una cajita para volver a ellos cuando los extrañe. Guardaría tus palabras, nuestras bromas, las canciones que nos gustan y todas esas pequeñas cosas que quizá para alguien más serían normales, pero que para mí son especiales porque forman parte de nosotros.
+
+No sé si alguna vez logre explicarte por completo todo lo que siento, pero quiero seguir intentándolo. Quiero demostrártelo con palabras, con detalles y con la manera en la que te acompaño.
+
+Gracias por ser parte de mi vida, por dejarme conocer tu mundo y por permitirme compartir un poquito del mío contigo.
+
+Te quiero en mis días bonitos, en mis días normales y en todos esos momentos que todavía están por llegar.
+
+Con muchísimo amor, tu niña. ♡`,
+
+  letterThree: `Mi amor:
+
+Hay algo que me emociona muchísimo cuando pienso en nosotros: imaginar todas las cosas que todavía nos faltan por vivir.
+
+Por ahora tenemos sueños que quizá parecen lejanos, planes que todavía no podemos cumplir y momentos que solamente podemos imaginar. Pero me gusta pensar que cada día nos acerca un poquito más a todas esas experiencias que algún día podremos compartir.
+
+Me imagino nuestras primeras fotografías juntos, nuestras caminatas, las risas por cualquier tontería y esas tardes en las que no necesitemos hacer nada extraordinario para estar felices. Me imagino poder mirarte y pensar que por fin estamos viviendo algo que durante tanto tiempo habíamos esperado.
+
+Quiero conocer muchos lugares contigo, descubrir nuevas canciones, probar cosas diferentes y crear recuerdos que sean solamente nuestros. Quiero que algún día podamos hablar de todo lo que soñábamos cuando todavía estábamos esperando ese momento.
+
+Y mientras llega ese día, quiero que disfrutemos lo que tenemos ahora. Que no olvidemos que también hay belleza en las pequeñas cosas: en una conversación, en una llamada, en un mensaje inesperado o en saber que al otro lado hay alguien que piensa en nosotros.
+
+No quiero que sintamos que debemos correr para llegar a ningún lugar. Prefiero que avancemos con calma, que aprendamos a entendernos y que cada paso sea algo que los dos queramos construir.
+
+Ojalá la vida nos permita cumplir muchos de esos sueños. Ojalá algún día podamos recordar estas palabras estando juntitos, sonriendo al pensar en cuánto deseábamos vivir todo aquello.
+
+Hasta entonces, quiero seguir compartiendo contigo mis ilusiones, mis pensamientos y todas esas pequeñas partes de mí que todavía quiero enseñarte.
+
+Porque si algo tengo claro es que me hace mucha ilusión todo lo que todavía nos queda por vivir.
+
+Te amo, Jonas. ♡`,
+
+  closing: `Y bueno, mi precioso Jonas, si llegaste hasta aquí, quiero que sepas que cada palabra, cada detalle y cada pequeño apartado de esta página fue pensado con muchísimo amor para ti.
+
+Quizá no siempre encuentre la manera perfecta de expresar todo lo que siento, pero espero que este pequeño regalo te haya permitido conocer un poquito más de todo el amor que guardo para ti.
+
+Ojalá algún día podamos recordar este detalle estando juntitos, y que todo aquello que hoy escribo y sueño contigo se convierta en recuerdos que podamos vivir de verdad.
+
+Gracias por ser tú, por existir y por permitirme compartir esta bonita historia contigo.
+
+No olvides nunca lo muchísimo que te amo, mi niño bonito.
+
+Con todo mi amor, hoy, mañana y en todos los días que nos queden por compartir.
+
+«Si volviera a comenzar nuestra historia, volvería a encontrarte entre millones de posibilidades». ♡`
+};
+
+
+/* =====================================================
+   FUNCIONES DE LA PÁGINA
+   ===================================================== */
+
+const screens = [
+  "password-screen",
+  "new-year",
+  "intro",
+  "music",
+  "letter-one",
+  "memories",
+  "letter-two",
+  "letter-three",
+  "closing",
+  "reply"
+];
+
+let current = 0;
+
+function showScreen(index) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(screens[index]).classList.add("active");
+
+  current = index;
+
+  const nav = document.getElementById("navigation");
+  nav.classList.toggle("show", index > 0);
+
+  nav.querySelectorAll("button")[1].style.display =
+    index === screens.length - 1 ? "none" : "inline-block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goTo(index) {
+  showScreen(index);
+}
+
+function next() {
+  if (current < screens.length - 1) showScreen(current + 1);
+}
+
+function previous() {
+  if (current > 1) showScreen(current - 1);
+}
+
+function checkPassword() {
+  const value = document.getElementById("password-input").value;
+  const error = document.getElementById("error");
+
+  if (value === CONFIG.password) {
+    error.textContent = "";
+    showScreen(1);
+  } else {
+    error.textContent = "Esa no es la contraseña, inténtalo otra vez ♡";
+  }
+}
+
+document.getElementById("password-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkPassword();
+});
+
+
+/* Colocar los textos editables */
+document.getElementById("new-year-text").textContent = CONFIG.newYear;
+document.getElementById("intro-text").textContent = CONFIG.intro;
+document.getElementById("letter-one-text").textContent = CONFIG.letterOne;
+document.getElementById("letter-two-text").textContent = CONFIG.letterTwo;
+document.getElementById("letter-three-text").textContent = CONFIG.letterThree;
+document.getElementById("closing-text").textContent = CONFIG.closing;
+
+
+/* Portada: usa la misma foto en la pantalla de contraseña e introducción */
+document.getElementById("password-screen").style.backgroundImage =
+  `linear-gradient(#251d2477,#251d2455), url("${CONFIG.coverImage}")`;
+
+document.getElementById("intro").style.backgroundImage =
+  `linear-gradient(#2c1d2655,#2c1d2655), url("${CONFIG.coverImage}")`;
+
+
+/* Crear tarjetas de canciones */
+const songsContainer = document.getElementById("songs");
+
+CONFIG.songs.forEach(song => {
+  const card = document.createElement("div");
+  card.className = "song";
+
+  const heading = document.createElement("h3");
+  heading.textContent = song.title;
+  card.appendChild(heading);
+
+  if (song.id) {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(song.id);
+    iframe.title = song.title;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    card.appendChild(iframe);
+  } else {
+    const note = document.createElement("p");
+    note.textContent = "Aquí aparecerá tu canción cuando agregues su ID de YouTube en CONFIG.";
+    card.appendChild(note);
+  }
+
+  songsContainer.appendChild(card);
+});
+
+
+/* Crear galería de fotografías */
+const photoGrid = document.getElementById("photo-grid");
+
+CONFIG.photos.forEach((file, index) => {
+  const img = document.createElement("img");
+  img.src = file;
+  img.alt = "Recuerdo " + (index + 1);
+  img.onerror = () => {
+    img.style.background = "#f4dce5";
+    img.alt = "Aquí irá tu fotografía " + (index + 1);
+  };
+  photoGrid.appendChild(img);
+});
+
+
+/* Pétalos animados */
+const petals = document.getElementById("petals");
+
+for (let i = 0; i < 28; i++) {
+  const petal = document.createElement("span");
+  petal.className = "petal";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.animationDuration = (9 + Math.random() * 10) + "s";
+  petal.style.animationDelay = (-Math.random() * 18) + "s";
+  petal.style.opacity = .45 + Math.random() * .5;
+  petal.style.transform = "scale(" + (.65 + Math.random() * .7) + ")";
+  petals.appendChild(petal);
+}
+
+
+/* Respuesta de Jonas:
+   Esta versión muestra una confirmación en pantalla.
+   Para recibir la carta en tu correo hay que conectar un servicio de formularios.
+*/
+function sendReply() {
+  const message = document.getElementById("reply-text").value.trim();
+  const result = document.getElementById("reply-message");
+
+  if (!message) {
+    result.textContent = "Primero escribe tus palabritas ♡";
+    return;
+  }
+
+  result.textContent =
+    "Tu cartita está escrita ♡ Para enviármela de verdad, esta página necesita conectar un formulario. Gracias por dejarme un pedacito de tus pensamientos.";
+}
+</script>
+
+</body>
+</html>
